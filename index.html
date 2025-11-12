@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AppFlow - Zarządzaj finansami w jednym miejscu</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    /* Ogólne style */
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Główny kolor (primary) */
+    :root {
+      --primary-color: #6a11cb;
+      --primary-hover: #550bb7;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(106, 17, 203, 0.2);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      border-radius: 50px;
+      padding: 11px 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-color);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Navbar */
+    .navbar {
+      transition: background-color 0.4s ease;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar.scrolled {
+      background-color: white !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary-color) !important;
+      font-size: 1.75rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #333 !important;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    /* Hero Section */
+    #hero {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(106, 17, 203, 0.1);
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(106, 17, 203, 0.08);
+    }
+
+    #hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    #hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    #hero p {
+      font-size: 1.25rem;
+      color: #555;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    /* Features Section */
+    #features {
+      padding: 100px 0;
+      background-color: #f9fbfd;
+    }
+
+    #features h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 3rem;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(106, 17, 203, 0.1);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #111;
+    }
+
+    .feature-text {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    #cta {
+      padding: 80px 0;
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+    }
+
+    #cta h2 {
+      font-size: 2.75rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    #cta .btn {
+      background-color: white;
+      color: var(--primary-color);
+      border: none;
+      font-weight: 600;
+      padding: 14px 40px;
+      font-size: 1.1rem;
+    }
+
+    #cta .btn:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f0f4f8;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .social-links a {
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #550bb7;
+    }
+
+    /* Responsywność */
+    @media (max-width: 992px) {
+      #hero h1 {
+        font-size: 2.8rem;
+      }
+
+      #hero p {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #hero {
+        padding-top: 100px;
+        text-align: center;
+      }
+
+      #hero h1 {
+        font-size: 2.3rem;
+      }
+
+      #hero p {
+        font-size: 1rem;
+      }
+
+      .navbar-collapse {
+        background-color: white;
+        border-radius: 12px;
+        margin-top: 10px;
+        padding: 10px 0;
+      }
+
+      .btn {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      #features h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      #hero h1 {
+        font-size: 2rem;
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-transparent">
+    <div class="container">
+      <a class="navbar-brand" href="#">AppFlow</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Funkcje</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#pricing">Cennik</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Kontakt</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="container">
+      <h1>Zarządzaj finansami w jednym miejscu</h1>
+      <p>Nasza aplikacja to rewolucja w zarządzaniu osobistymi i firmowymi finansami – prosta, intuicyjna i bezpieczna.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#" class="btn btn-primary">Pobierz Aplikację</a>
+        <a href="#" class="btn btn-secondary">Zobacz Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="container">
+      <h2>Dlaczego warto nas wybrać?</h2>
+      <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+          <div class="feature-card">
+            <i class="bi bi-shield-lock feature-icon"></i>
+            <h3 class="feature-title">Bezpieczeństwo</h3>
+            <p class="feature-text">Twoje dane są chronione najnowocześniejszymi protokołami szyfrowania i ciągłym monitorowaniem.</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+          <div class="feature-card">
+            <i class="bi bi-graph-up feature-icon"></i>
+            <h3 class="feature-title">Analizy</h3>
+            <p class="feature-text">Otrzymuj szczegółowe raporty i wizualizacje wydatków, dzięki którym kontrolujesz budżet jak nigdy dotąd.</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+          <div class="feature-card">
+            <i class="bi bi-cloud-check feature-icon"></i>
+            <h3 class="feature-title">Synchronizacja</h3>
+            <p class="feature-text">Dane dostępne na wszystkich urządzeniach w czasie rzeczywistym – praca płynna i bez przeszkód.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section id="cta">
+    <div class="container">
+      <h2>Gotowy, by zacząć?</h2>
+      <a href="#" class="btn btn-lg">Zarejestruj się za Darmo</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 AppFlow. Wszelkie prawa zastrzeżone.</p>
+      <div class="social-links mt-3">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-twitter"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle (popper included) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Skrypt do efektu zmieniającego navbar -->
+  <script>
+    window.addEventListener('scroll', function () {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
